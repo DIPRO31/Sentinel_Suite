@@ -1,0 +1,47 @@
+import re 
+class Password_Engine:
+    def normalize_case_and_leet(self, passwd: str):
+        result = []
+        leet_map = {
+            "@" : "a",
+            "0" : "o",
+            "$" : "s",
+            "3" : "e",
+            "1" : "i",
+            "7" : "t",
+            "4" : "a",
+            "8" : "b",
+            "6" : "g",
+            "9" : "g"
+        }
+
+        for ch in passwd:
+            if ch in leet_map:
+                result.append(leet_map[ch])
+            else:
+                result.append(ch)
+        
+        return "".join(result).lower()
+    
+
+    def normalize_pattern(self, passwd: str):
+        match = re.search(r'\d+[^a-zA-Z0-9]*$', passwd)
+        if match:
+            trailing_digits = match.group()
+            body = passwd[:match.start()]
+        else:
+            trailing_digits = ""
+            body = passwd
+        cleaned = self.normalize_case_and_leet(body) + trailing_digits
+        digits_found = re.findall(r'\d+',cleaned)
+        symbols_found = re.findall(r'[^a-zA-Z0-9]+',cleaned)
+        skeleton = re.sub(r'\d+',"#",cleaned)
+        skeleton = re.sub(r'[^a-zA-Z0-9#]+','*',skeleton)
+
+        return skeleton,digits_found,symbols_found
+        # result = digits_found+symbols_found
+        # print(result)
+    
+
+# user = Password_Engine()
+# user.normalize_pattern()
