@@ -39,9 +39,8 @@ class Password_Engine:
         skeleton = re.sub(r'[^a-zA-Z0-9#]+','*',skeleton)
 
         return skeleton,digits_found,symbols_found
-        # result = digits_found+symbols_found
-        # print(result)
     
-
-# user = Password_Engine()
-# user.normalize_pattern()
+    def is_mutation(self,passwd1: str, passwd2: str):
+        skeleton1, digits1, symbols1  = self.normalize_pattern(passwd1)
+        skeleton2, digits2, symbols2  = self.normalize_pattern(passwd2)
+        
