@@ -41,6 +41,18 @@ class Password_Engine:
         return skeleton,digits_found,symbols_found
     
     def is_mutation(self,passwd1: str, passwd2: str):
+        result = {}
         skeleton1, digits1, symbols1  = self.normalize_pattern(passwd1)
         skeleton2, digits2, symbols2  = self.normalize_pattern(passwd2)
+
+        if skeleton1 != skeleton2:
+            return {"is_mutated" : False}
+        else:
+            result['is_mutated'] = True
+            result['skeleton'] = skeleton1
+            result['old_digits'] = digits1
+            result['new_digits'] = digits2
+            result['old_symbols'] = symbols1
+            result['new_symbols'] = symbols2
+        return result 
         
