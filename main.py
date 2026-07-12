@@ -66,5 +66,16 @@ class Password_Engine:
                 group[skeleton] = []
             group[skeleton].append(pw)
         return group
+    
+    def summarize_reuse(self,group : dict):
+        summary = {}
+
+        for skeleton,passwd in group.items():
+            if len(passwd) > 1:
+                summary[skeleton] = {
+                    "count" : len(passwd),
+                    "passwords" : passwd
+                }
+        return summary
 
         
