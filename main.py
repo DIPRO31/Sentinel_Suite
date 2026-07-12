@@ -1,5 +1,9 @@
 import re 
+import os 
+
 class Password_Engine:
+    _common_passwords_cache = None     
+
     def normalize_case_and_leet(self, passwd: str):
         result = []
         leet_map = {
@@ -77,5 +81,16 @@ class Password_Engine:
                     "passwords" : passwd
                 }
         return summary
+    
+    def load_common_passwords(self):
+        if Password_Engine._common_passwords_cache is None:
+            path = os.path.join(os.path.dirname(__file__),"data","common_passwords.txt")
+            with open(path) as f:
+                Password_Engine._common_passwords_cache = {
+                    line.strip().lower()
+                    for line in f 
+                }
+        
+        return Password_Engine._common_passwords_cache
 
         
